@@ -216,7 +216,7 @@ button.red.tint{background:var(--rt)}
 const URL_='https://zzimgpyjlneonbfcpjpf.supabase.co',KEY='sb_publishable_HKVsmVhBw7788cZiQ3WXow_qCixq8-u';
 const sb=supabase.createClient(URL_,KEY),app=document.getElementById('app');
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const CATS=['Nudeln','Suppe','Fleisch','vegetarisch','Fisch','Auflauf','schnell','kalt','aufwendig'];
+const CATS=['Nudeln','Suppe','Fleisch','vegetarisch','Fisch','Auflauf','schnell','kalt','aufwendig','Wochenende'];
 const WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 const T={persons:'persons',dishes:'dishes',pd:'person_dishes',abs:'absences',meals:'meals',themes:'weekday_themes',shop:'shopping',prof:'profiles'};
 let S={persons:[],dishes:[],pd:[],abs:[],meals:[],themes:[],shop:[],prof:[]},hh,uname,tab='heute',cats=new Set(),themeOff=false,vegG=false,deck=null,short=[],offline=false,tgt;
@@ -234,8 +234,8 @@ const ago=id=>{const n=lastDays(id);return n==null?'noch nie gegessen':'zuletzt 
 const modal=h=>{$('#modal').innerHTML=`<div class=mb onclick="if(event.target==this)closeM()"><div class=mc>${h}</div></div>`},closeM=()=>{$('#modal').innerHTML=''};
 const byName=(a,b)=>a.name.localeCompare(b.name);
 const ic=n=>`<svg class=ic><use href="#i-${n}"/></svg>`;
-const CI={Nudeln:'wheat',Suppe:'soup',Fleisch:'beef',vegetarisch:'leaf',Fisch:'fish',Auflauf:'pot',schnell:'clock',kalt:'snow',aufwendig:'flame'};
-const CC={Nudeln:'#F9A825',Suppe:'#EF6C00',Fleisch:'#C62828',vegetarisch:'#2E7D32',Fisch:'#0288D1',Auflauf:'#8D6E63',schnell:'#7CB342',kalt:'#4FC3F7',aufwendig:'#8E24AA'};
+const CI={Nudeln:'wheat',Suppe:'soup',Fleisch:'beef',vegetarisch:'leaf',Fisch:'fish',Auflauf:'pot',schnell:'clock',kalt:'snow',aufwendig:'flame',Wochenende:'calendar-days'};
+const CC={Nudeln:'#F9A825',Suppe:'#EF6C00',Fleisch:'#C62828',vegetarisch:'#2E7D32',Fisch:'#0288D1',Auflauf:'#8D6E63',schnell:'#7CB342',kalt:'#4FC3F7',aufwendig:'#8E24AA',Wochenende:'#5E35B1'};
 const MN=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const cat1=d=>d?.categories?.[0],ico=d=>ic(CI[cat1(d)]||'utensils');
 const logo=()=>`<div class=logo>${ic('chef-hat')}<span>Waspiservi</span></div>`;
